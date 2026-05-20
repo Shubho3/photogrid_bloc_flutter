@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
 
 import '../../../../core/storage/app_database.dart';
-import '../../domain/entities/photo.dart';
-import '../../domain/entities/photo_src.dart';
 import '../dtos/photo_dto.dart';
 import '../dtos/src_dto.dart';
+import '../photo.dart';
+import '../photo_src.dart';
 
 extension SrcDtoMapper on SrcDto {
   PhotoSrc toDomain() => PhotoSrc(

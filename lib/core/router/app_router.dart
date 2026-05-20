@@ -2,27 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/bloc/login/login_bloc.dart';
-import '../../features/auth/presentation/pages/login_page.dart';
-import '../../features/auth/presentation/pages/splash_page.dart';
-import '../../features/photo_detail/presentation/bloc/photo_detail_bloc.dart';
-import '../../features/photo_detail/presentation/bloc/photo_detail_event.dart';
-import '../../features/photo_detail/presentation/pages/photo_detail_page.dart';
-import '../../features/photos/presentation/bloc/photos_bloc.dart';
-import '../../features/photos/presentation/bloc/photos_event.dart';
-import '../../features/photos/presentation/pages/photo_grid_page.dart';
-import '../../features/session/presentation/bloc/session_bloc.dart';
-import '../../features/session/presentation/bloc/session_state.dart';
+import '../../features/auth/bloc/login_cubit.dart';
+import '../../features/auth/ui/login_page.dart';
+import '../../features/auth/ui/splash_page.dart';
+import '../../features/photo_detail/bloc/photo_detail_cubit.dart';
+import '../../features/photo_detail/ui/photo_detail_page.dart';
+import '../../features/photos/bloc/photos_bloc.dart';
+import '../../features/photos/bloc/photos_event.dart';
+import '../../features/photos/ui/photo_grid_page.dart';
+import '../../features/session/bloc/session_cubit.dart';
+import '../../features/session/bloc/session_state.dart';
 import '../di/injection.dart';
 import 'go_router_refresh_stream.dart';
 import 'route_paths.dart';
 
-GoRouter buildRouter(SessionBloc sessionBloc) {
+GoRouter buildRouter(SessionCubit sessionCubit) {
   return GoRouter(
     initialLocation: RoutePaths.splash,
-    refreshListenable: GoRouterRefreshStream(sessionBloc.stream),
+    refreshListenable: GoRouterRefreshStream(sessionCubit.stream),
     redirect: (context, state) {
-      final session = sessionBloc.state;
+      final session = sessionCubit.state;
       final loc = state.matchedLocation;
 
       if (loc == RoutePaths.splash) return null;
@@ -43,7 +42,7 @@ GoRouter buildRouter(SessionBloc sessionBloc) {
       GoRoute(
         path: RoutePaths.login,
         builder: (_, _) => BlocProvider(
-          create: (_) => getIt<LoginBloc>(),
+          create: (_) => getIt<LoginCubit>(),
           child: const LoginPage(),
         ),
       ),
@@ -60,8 +59,7 @@ GoRouter buildRouter(SessionBloc sessionBloc) {
             builder: (_, state) {
               final id = int.parse(state.pathParameters['id']!);
               return BlocProvider(
-                create: (_) => getIt<PhotoDetailBloc>()
-                  ..add(PhotoDetailEvent.requested(id)),
+                create: (_) => getIt<PhotoDetailCubit>()..load(id),
                 child: PhotoDetailPage(photoId: id),
               );
             },
