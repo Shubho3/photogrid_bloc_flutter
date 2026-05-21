@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
-import '../constants/api_constants.dart';
-import 'interceptors/auth_interceptor.dart';
-import 'interceptors/connectivity_interceptor.dart';
-import 'interceptors/logging_interceptor.dart';
+import '../api_constants.dart';
+import 'auth_interceptor.dart';
+import 'connectivity_interceptor.dart';
+import 'logging_interceptor.dart';
 import 'network_info.dart';
 
 @module

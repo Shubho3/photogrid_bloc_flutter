@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app.dart';
-import 'core/di/injection.dart';
+import 'core/injection.dart';
 import 'core/utils/bloc_observer.dart';
 
 Future<void> bootstrap() async {

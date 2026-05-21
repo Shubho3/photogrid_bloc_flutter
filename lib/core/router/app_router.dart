@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/bloc/login_cubit.dart';
-import '../../features/auth/ui/login_page.dart';
-import '../../features/auth/ui/splash_page.dart';
-import '../../features/photo_detail/bloc/photo_detail_cubit.dart';
-import '../../features/photo_detail/ui/photo_detail_page.dart';
-import '../../features/photos/bloc/photos_bloc.dart';
-import '../../features/photos/bloc/photos_event.dart';
-import '../../features/photos/ui/photo_grid_page.dart';
-import '../../features/session/bloc/session_cubit.dart';
-import '../../features/session/bloc/session_state.dart';
-import '../di/injection.dart';
+import '../../features/auth/login_cubit.dart';
+import '../../features/auth/login_page.dart';
+import '../../features/auth/splash_page.dart';
+import '../../features/photo_detail/photo_detail_cubit.dart';
+import '../../features/photo_detail/photo_detail_page.dart';
+import '../../features/photos/photos_bloc.dart';
+import '../../features/photos/photos_event.dart';
+import '../../features/photos/photo_grid_page.dart';
+import '../../features/session/session_cubit.dart';
+import '../../features/session/session_state.dart';
+import '../injection.dart';
 import 'go_router_refresh_stream.dart';
 import 'route_paths.dart';
 

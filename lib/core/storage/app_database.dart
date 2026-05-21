@@ -6,8 +6,8 @@ import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'tables/photos_table.dart';
-import 'tables/remote_keys_table.dart';
+import 'photos_table.dart';
+import 'remote_keys_table.dart';
 
 part 'app_database.g.dart';
 
