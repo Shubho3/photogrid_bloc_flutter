@@ -1,9 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/widgets/checked_image_view.dart';
 import '../../core/widgets/error_view.dart';
-import '../../core/widgets/shimmer_box.dart';
 import 'photo_detail_cubit.dart';
 import 'photo_detail_state.dart';
 import 'photo_detail_skeleton.dart';
@@ -32,12 +31,9 @@ class PhotoDetailPage extends StatelessWidget {
                 children: [
                   AspectRatio(
                     aspectRatio: photo.aspectRatio,
-                    child: CachedNetworkImage(
+                    child: CheckedImageView(
                       imageUrl: photo.fullUrl,
                       fit: BoxFit.cover,
-                      placeholder: (_, _) => const ShimmerBox(borderRadius: 0),
-                      errorWidget: (_, _, _) =>
-                          const ColoredBox(color: Color(0xFFEEEEEE)),
                     ),
                   ),
                   PhotoMetadataSection(photo: photo),

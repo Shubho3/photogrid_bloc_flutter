@@ -8,14 +8,12 @@ import 'network/auth_interceptor.dart';
 import 'network/connectivity_interceptor.dart';
 import 'network/logging_interceptor.dart';
 import 'network/network_info.dart';
-import 'storage/app_database.dart';
 
 import '../features/auth/auth_repository.dart';
 import '../features/auth/login_cubit.dart';
 import '../features/photo_detail/photo_detail_cubit.dart';
 import '../features/photos/photo_repository.dart';
 import '../features/photos/photos_bloc.dart';
-import '../features/photos/photos_local_data_source.dart';
 import '../features/photos/photos_remote_data_source.dart';
 import '../features/session/session_cubit.dart';
 import '../features/session/session_local_data_source.dart';
@@ -54,9 +52,6 @@ Future<GetIt> configureDependencies() async {
     return dio;
   });
 
-  // AppDatabase
-  getIt.registerLazySingleton<AppDatabase>(() => AppDatabase());
-
   // Features - Session
   getIt.registerLazySingleton<SessionLocalDataSource>(
     () => SessionLocalDataSourceImpl(getIt<SharedPreferences>()),
@@ -70,16 +65,12 @@ Future<GetIt> configureDependencies() async {
   );
 
   // Features - Photos
-  getIt.registerLazySingleton<PhotosLocalDataSource>(
-    () => PhotosLocalDataSourceImpl(getIt<AppDatabase>()),
-  );
   getIt.registerLazySingleton<PhotosRemoteDataSource>(
     () => PhotosRemoteDataSourceImpl(getIt<Dio>()),
   );
   getIt.registerLazySingleton<PhotoRepository>(
     () => PhotoRepository(
       getIt<PhotosRemoteDataSource>(),
-      getIt<PhotosLocalDataSource>(),
     ),
   );
   getIt.registerFactory<PhotosBloc>(() => PhotosBloc(getIt<PhotoRepository>()));

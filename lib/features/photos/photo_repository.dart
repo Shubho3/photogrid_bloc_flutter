@@ -2,57 +2,23 @@ import 'package:dio/dio.dart';
 
 import '../../core/exceptions.dart';
 import '../../core/failures.dart';
-import '../../core/storage/app_database.dart';
 import '../../core/utils/result.dart';
 import 'photo_mapper.dart';
 import 'photo.dart';
-import 'photos_local_data_source.dart';
 import 'photos_remote_data_source.dart';
 
-class PageResult {
-  const PageResult({required this.photos, required this.hasReachedEnd});
-  final List<Photo> photos;
-  final bool hasReachedEnd;
-}
-
 class PhotoRepository {
-  PhotoRepository(this._remote, this._local);
+  PhotoRepository(this._remote);
 
   final PhotosRemoteDataSource _remote;
-  final PhotosLocalDataSource _local;
 
-  Stream<List<Photo>> watchCachedPhotos() => _local
-      .watchAllPhotos()
-      .map((rows) => rows.map((r) => r.toDomain()).toList(growable: false));
-
-  Stream<Photo?> watchPhotoById(int id) =>
-      _local.watchPhotoById(id).map((r) => r?.toDomain());
-
-  Future<Result<PageResult, Failure>> fetchPage({
-    required int page,
-    bool clearCacheFirst = false,
-  }) async {
+  Future<Result<List<Photo>, Failure>> fetchPhotos() async {
     try {
-      if (clearCacheFirst) {
-        await _local.clearAll();
-      }
-      final response = await _remote.getCuratedPhotos(page: page);
-      final rows = <PhotoRow>[
-        for (var i = 0; i < response.photos.length; i++)
-          response.photos[i].toRow(page: page, position: i),
-      ];
-      await _local.insertPhotos(rows);
-
-      final hasReachedEnd =
-          response.nextPage == null || response.photos.isEmpty;
-      return Ok(
-        PageResult(
-          photos: response.photos
-              .map((p) => p.toDomain())
-              .toList(growable: false),
-          hasReachedEnd: hasReachedEnd,
-        ),
-      );
+      final response = await _remote.getCuratedPhotos(page: 1);
+      final photos = response.photos
+          .map((p) => p.toDomain())
+          .toList(growable: false);
+      return Ok(photos);
     } on DioException catch (e) {
       return Err(_mapDioError(e));
     } catch (e) {
@@ -61,14 +27,8 @@ class PhotoRepository {
   }
 
   Future<Result<Photo, Failure>> fetchPhotoById(int id) async {
-    final cached = await _local.getPhotoById(id);
-    if (cached != null) {
-      _refreshPhotoInBackground(id);
-      return Ok(cached.toDomain());
-    }
     try {
       final dto = await _remote.getPhotoById(id);
-      await _local.upsertPhoto(dto.toRow(page: 0, position: 0));
       return Ok(dto.toDomain());
     } on DioException catch (e) {
       return Err(_mapDioError(e));
@@ -76,17 +36,6 @@ class PhotoRepository {
       return Err(UnknownFailure(e.toString()));
     }
   }
-
-  Future<void> _refreshPhotoInBackground(int id) async {
-    try {
-      final dto = await _remote.getPhotoById(id);
-      await _local.upsertPhoto(dto.toRow(page: 0, position: 0));
-    } catch (_) {
-      // background refresh — ignore errors
-    }
-  }
-
-  Future<void> clearCache() => _local.clearAll();
 
   Failure _mapDioError(DioException e) {
     if (e.error is NoConnectivityException) {
