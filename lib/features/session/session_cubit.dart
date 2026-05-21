@@ -1,11 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:injectable/injectable.dart';
 
 import '../../core/utils/subscriptions_mixin.dart';
 import 'session_repository.dart';
 import 'session_state.dart';
 
-@lazySingleton
 class SessionCubit extends Cubit<SessionState> with SubscriptionsMixin {
   SessionCubit(this._repo) : super(const SessionState.unknown()) {
     addSubscription(

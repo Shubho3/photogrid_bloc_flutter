@@ -1,11 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:injectable/injectable.dart';
 
 import 'auth_credentials.dart';
 import 'auth_repository.dart';
 import 'login_state.dart';
 
-@injectable
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this._auth) : super(const LoginState.editing());
 

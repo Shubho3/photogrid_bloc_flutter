@@ -1,11 +1,18 @@
-import 'package:json_annotation/json_annotation.dart';
-
 import 'src_dto.dart';
 
-part 'photo_dto.g.dart';
-
-@JsonSerializable(explicitToJson: true)
 class PhotoDto {
+  final int id;
+  final int width;
+  final int height;
+  final String url;
+  final String photographer;
+  final String photographerUrl;
+  final int photographerId;
+  final String avgColor;
+  final SrcDto src;
+  final bool liked;
+  final String alt;
+
   const PhotoDto({
     required this.id,
     required this.width,
@@ -20,22 +27,35 @@ class PhotoDto {
     required this.alt,
   });
 
-  factory PhotoDto.fromJson(Map<String, dynamic> json) =>
-      _$PhotoDtoFromJson(json);
-  Map<String, dynamic> toJson() => _$PhotoDtoToJson(this);
+  factory PhotoDto.fromJson(Map<String, dynamic> json) {
+    return PhotoDto(
+      id: json['id'] as int,
+      width: json['width'] as int,
+      height: json['height'] as int,
+      url: json['url'] as String,
+      photographer: json['photographer'] as String,
+      photographerUrl: json['photographer_url'] as String,
+      photographerId: json['photographer_id'] as int,
+      avgColor: json['avg_color'] as String,
+      src: SrcDto.fromJson(json['src'] as Map<String, dynamic>),
+      liked: json['liked'] as bool,
+      alt: json['alt'] as String? ?? '',
+    );
+  }
 
-  final int id;
-  final int width;
-  final int height;
-  final String url;
-  final String photographer;
-  @JsonKey(name: 'photographer_url')
-  final String photographerUrl;
-  @JsonKey(name: 'photographer_id')
-  final int photographerId;
-  @JsonKey(name: 'avg_color')
-  final String avgColor;
-  final SrcDto src;
-  final bool liked;
-  final String alt;
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'width': width,
+      'height': height,
+      'url': url,
+      'photographer': photographer,
+      'photographer_url': photographerUrl,
+      'photographer_id': photographerId,
+      'avg_color': avgColor,
+      'src': src.toJson(),
+      'liked': liked,
+      'alt': alt,
+    };
+  }
 }

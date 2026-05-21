@@ -1,11 +1,20 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class AuthCredentials {
+  final String username;
+  final String password;
 
-part 'auth_credentials.freezed.dart';
+  const AuthCredentials({
+    required this.username,
+    required this.password,
+  });
 
-@freezed
-abstract class AuthCredentials with _$AuthCredentials {
-  const factory AuthCredentials({
-    required String username,
-    required String password,
-  }) = _AuthCredentials;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuthCredentials &&
+          runtimeType == other.runtimeType &&
+          username == other.username &&
+          password == other.password;
+
+  @override
+  int get hashCode => username.hashCode ^ password.hashCode;
 }

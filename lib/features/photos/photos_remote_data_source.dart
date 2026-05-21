@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:injectable/injectable.dart';
 
 import '../../core/api_constants.dart';
 import 'curated_response_dto.dart';
@@ -14,7 +13,6 @@ abstract class PhotosRemoteDataSource {
   Future<PhotoDto> getPhotoById(int id);
 }
 
-@LazySingleton(as: PhotosRemoteDataSource)
 class PhotosRemoteDataSourceImpl implements PhotosRemoteDataSource {
   PhotosRemoteDataSourceImpl(this._dio);
   final Dio _dio;

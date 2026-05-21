@@ -1,4 +1,3 @@
-import 'package:injectable/injectable.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -9,7 +8,6 @@ abstract class SessionLocalDataSource {
   void dispose();
 }
 
-@LazySingleton(as: SessionLocalDataSource)
 class SessionLocalDataSourceImpl implements SessionLocalDataSource {
   SessionLocalDataSourceImpl(this._prefs) {
     _subject.add(_prefs.getBool(_key) ?? false);
@@ -32,6 +30,5 @@ class SessionLocalDataSourceImpl implements SessionLocalDataSource {
   }
 
   @override
-  @disposeMethod
   void dispose() => _subject.close();
 }

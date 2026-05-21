@@ -1,11 +1,8 @@
-import 'package:injectable/injectable.dart';
-
 import '../../core/failures.dart';
 import '../../core/utils/result.dart';
 import '../session/session_repository.dart';
 import 'auth_credentials.dart';
 
-@lazySingleton
 class AuthRepository {
   AuthRepository(this._session);
   final SessionRepository _session;

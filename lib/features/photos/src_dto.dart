@@ -1,8 +1,3 @@
-import 'package:json_annotation/json_annotation.dart';
-
-part 'src_dto.g.dart';
-
-@JsonSerializable()
 class SrcDto {
   const SrcDto({
     required this.original,
@@ -15,8 +10,31 @@ class SrcDto {
     required this.tiny,
   });
 
-  factory SrcDto.fromJson(Map<String, dynamic> json) => _$SrcDtoFromJson(json);
-  Map<String, dynamic> toJson() => _$SrcDtoToJson(this);
+  factory SrcDto.fromJson(Map<String, dynamic> json) {
+    return SrcDto(
+      original: json['original'] as String,
+      large2x: json['large2x'] as String,
+      large: json['large'] as String,
+      medium: json['medium'] as String,
+      small: json['small'] as String,
+      portrait: json['portrait'] as String,
+      landscape: json['landscape'] as String,
+      tiny: json['tiny'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'original': original,
+      'large2x': large2x,
+      'large': large,
+      'medium': medium,
+      'small': small,
+      'portrait': portrait,
+      'landscape': landscape,
+      'tiny': tiny,
+    };
+  }
 
   final String original;
   final String large2x;
@@ -27,3 +45,4 @@ class SrcDto {
   final String landscape;
   final String tiny;
 }
+

@@ -26,15 +26,12 @@ dependencies:
   connectivity_plus: ^6.1.0
 
   # Local storage
-  drift: ^2.21.0
-  sqlite3_flutter_libs: ^0.5.26
   path_provider: ^2.1.5
   path: ^1.9.0
   shared_preferences: ^2.3.3
 
   # DI
   get_it: ^8.0.2
-  injectable: ^2.5.0
 
   # Navigation
   go_router: ^14.6.2
@@ -45,6 +42,7 @@ dependencies:
 
   # Streams
   rxdart: ^0.28.0
+  sqflite: ^2.4.2+1
 
 dev_dependencies:
   flutter_test:
@@ -52,11 +50,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
   # Codegen
-  build_runner: ^2.4.13
-  freezed: ^3.0.0
-  json_serializable: ^6.8.0
-  drift_dev: ^2.21.0
-  injectable_generator: ^2.6.2
 
   # Testing
   bloc_test: ^10.0.0

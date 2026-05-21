@@ -1,11 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:injectable/injectable.dart';
 
 import '../../core/utils/subscriptions_mixin.dart';
 import '../photos/photo_repository.dart';
 import 'photo_detail_state.dart';
 
-@injectable
 class PhotoDetailCubit extends Cubit<PhotoDetailState>
     with SubscriptionsMixin {
   PhotoDetailCubit(this._repo) : super(const PhotoDetailState.loading());

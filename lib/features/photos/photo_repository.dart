@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:injectable/injectable.dart';
 
 import '../../core/exceptions.dart';
 import '../../core/failures.dart';
@@ -16,7 +15,6 @@ class PageResult {
   final bool hasReachedEnd;
 }
 
-@lazySingleton
 class PhotoRepository {
   PhotoRepository(this._remote, this._local);
 
@@ -39,11 +37,11 @@ class PhotoRepository {
         await _local.clearAll();
       }
       final response = await _remote.getCuratedPhotos(page: page);
-      final companions = <PhotosCompanion>[
+      final rows = <PhotoRow>[
         for (var i = 0; i < response.photos.length; i++)
-          response.photos[i].toCompanion(page: page, position: i),
+          response.photos[i].toRow(page: page, position: i),
       ];
-      await _local.insertPhotos(companions);
+      await _local.insertPhotos(rows);
 
       final hasReachedEnd =
           response.nextPage == null || response.photos.isEmpty;
@@ -70,7 +68,7 @@ class PhotoRepository {
     }
     try {
       final dto = await _remote.getPhotoById(id);
-      await _local.upsertPhoto(dto.toCompanion(page: 0, position: 0));
+      await _local.upsertPhoto(dto.toRow(page: 0, position: 0));
       return Ok(dto.toDomain());
     } on DioException catch (e) {
       return Err(_mapDioError(e));
@@ -82,7 +80,7 @@ class PhotoRepository {
   Future<void> _refreshPhotoInBackground(int id) async {
     try {
       final dto = await _remote.getPhotoById(id);
-      await _local.upsertPhoto(dto.toCompanion(page: 0, position: 0));
+      await _local.upsertPhoto(dto.toRow(page: 0, position: 0));
     } catch (_) {
       // background refresh — ignore errors
     }

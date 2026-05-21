@@ -1,6 +1,5 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:injectable/injectable.dart';
 
 import '../../core/api_constants.dart';
 import '../../core/utils/subscriptions_mixin.dart';
@@ -8,7 +7,6 @@ import 'photo_repository.dart';
 import 'photos_event.dart';
 import 'photos_state.dart';
 
-@injectable
 class PhotosBloc extends Bloc<PhotosEvent, PhotosState>
     with SubscriptionsMixin {
   PhotosBloc(this._repo) : super(const PhotosState.initial()) {

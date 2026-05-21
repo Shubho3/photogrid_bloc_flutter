@@ -1,5 +1,3 @@
-import 'package:drift/drift.dart';
-
 import '../../core/storage/app_database.dart';
 import 'photo_dto.dart';
 import 'src_dto.dart';
@@ -33,27 +31,26 @@ extension PhotoDtoMapper on PhotoDto {
     src: src.toDomain(),
   );
 
-  PhotosCompanion toCompanion({required int page, required int position}) =>
-      PhotosCompanion(
-        id: Value(id),
-        width: Value(width),
-        height: Value(height),
-        url: Value(url),
-        photographer: Value(photographer),
-        photographerUrl: Value(photographerUrl),
-        photographerId: Value(photographerId),
-        avgColor: Value(avgColor),
-        alt: Value(alt),
-        srcOriginal: Value(src.original),
-        srcLarge2x: Value(src.large2x),
-        srcLarge: Value(src.large),
-        srcMedium: Value(src.medium),
-        srcSmall: Value(src.small),
-        srcPortrait: Value(src.portrait),
-        srcLandscape: Value(src.landscape),
-        srcTiny: Value(src.tiny),
-        page: Value(page),
-        position: Value(position),
+  PhotoRow toRow({required int page, required int position}) => PhotoRow(
+        id: id,
+        width: width,
+        height: height,
+        url: url,
+        photographer: photographer,
+        photographerUrl: photographerUrl,
+        photographerId: photographerId,
+        avgColor: avgColor,
+        alt: alt,
+        srcOriginal: src.original,
+        srcLarge2x: src.large2x,
+        srcLarge: src.large,
+        srcMedium: src.medium,
+        srcSmall: src.small,
+        srcPortrait: src.portrait,
+        srcLandscape: src.landscape,
+        srcTiny: src.tiny,
+        page: page,
+        position: position,
       );
 }
 
